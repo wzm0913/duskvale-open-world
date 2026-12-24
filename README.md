@@ -4,46 +4,39 @@
 [![rank](https://make.fun/badge/best-open-world-game-20261224-0000/wzm0913/duskvale-open-world/rank.svg)](https://make.fun/bounties/best-open-world-game-20261224-0000)
 [![reward](https://make.fun/badge/best-open-world-game-20261224-0000/wzm0913/duskvale-open-world/reward.svg)](https://make.fun/bounties/best-open-world-game-20261224-0000)
 
-An original open-world browser game in vanilla JavaScript and canvas 2D —
-no engine, no assets, no network requests. Every tree, house, flame and
-chime is drawn or synthesised in code.
+An original **3D open-world** browser game in raw WebGL — no engine, no
+assets, no network requests. Every vertex of the vale is generated in
+code: a golden dusk grassland, Mirror Lake catching the sunset, a ruined
+stone gate, snow peaks on the horizon, a cloaked adventurer and a glowing
+clover signpost where the road begins.
 
-The dusk over Duskvale has grown too deep, and the vale is forgetting the
-sun. You are the little lantern-bearer: ride out of Embergrass Village,
-row across Mirror Lake, wake the three braziers in the Sunken Ruins to
-melt the Frostgate seal, then climb the snowfield and ring the Sunken
-Bell above Frostspire so the light comes home.
+Follow the clover road along the lake to the ruined gate, light its three
+braziers, then stand beneath the arch and ring the Sunken Bell so the
+light comes home. Eight ember shards are hidden across the vale.
 
 ## The world
 
-- **Embergrass Village & Meadow** — timber houses with lit windows, a
-  turning windmill, a stable with Bramble the horse, the Ember Arch.
-- **Mirror Lake** — cold blue water under a dusk reflection; the only way
-  north is Old Tobin's rowboat from the south dock. Duskfall Lighthouse
-  sweeps its beam from the west shore, Glimmer Falls pours in from the east.
-- **The Sunken Ruins** — cracked stone plaza, broken pillars, and three
-  rune-carved braziers. Light all three to open the way north.
-- **Frostspire Snowfield** — through the Frostgate, past snow pines, to
-  the shrine and the bell. A snow-mountain horizon watches over it all.
-
-Along the way: a five-stage quest chain with a route dashed across the
-world, minimap and full map; 12 hidden ember shards; wolves and slimes
-that chase your lantern light; five villagers to talk to; fireflies,
-birds, drifting leaves and snow, and a procedural WebAudio soundscape of
-wind and chimes.
+- **Golden Grassland** — 24,000 wind-swayed grass blades, golden round
+  trees, dark pines, wildflowers and the clover signpost.
+- **Mirror Lake** — cold blue water with a sun-glitter lane and pale
+  reflections of the snow peaks.
+- **The Ruined Gate** — stacked-stone pillars and arch, broken columns,
+  vine-covered slabs, three braziers and the bell beneath the arch.
+- **Snow Peaks** — procedural ridged mountains with dusk-lit snowfields
+  watching over the whole vale, under a gradient sunset sky with drifting
+  cloud bands, early stars and birds over the lake.
 
 ## Controls
 
 | Input | Action |
 | --- | --- |
-| WASD / arrow keys | Move (with weight — acceleration and friction) |
-| Shift | Sprint / gallop / row hard (uses stamina) |
-| E | Talk, board or leave the boat, mount or dismount, light a brazier, ring the bell |
-| Mouse click / Space | Lantern swing — fends off wolves and slimes |
-| M | Full map of Duskvale (zones, landmarks, your route) |
+| WASD / arrow keys | Move |
+| Shift | Sprint |
+| Space | Jump |
+| E | Light a brazier / ring the bell |
+| Mouse drag | Orbit camera |
 | Mouse wheel | Zoom |
-| N | Mute |
-| R | Play again after the ending |
+| M | Full map of Duskvale |
 
 ## How to run
 
@@ -63,14 +56,9 @@ node main.ts            # writes to /output, or $MAKEFUN_OUTPUT_DIR
 
 ## Layout
 
-- `game/src/main.js` — boot, state, movement, interactions, quest chain
-- `game/src/world.js` — vale layout, landmarks, pre-rendered terrain
-- `game/src/render.js` — y-sorted props, dusk lighting, horizon, particles
-- `game/src/entities.js` — cloaked figures, horse, rowboat, wolves, slimes
-- `game/src/quests.js` — quest chain, dialogue, zones
-- `game/src/hud.js` — hearts, quest tracker, minimap, full map, title
-- `game/src/audio.js` — procedural wind, chimes and sound effects
-- `game/src/input.js` — keyboard and mouse
+- `game/src/main.js` — the whole game: WebGL shaders, procedural terrain,
+  lake, mountains, vegetation, ruins, adventurer, quests, minimap
+- `game/index.html`, `game/style.css` — HUD shell
 
 Screenshot poses are deterministic: `game/index.html?shot=cover`,
 `?shot=lake`, `?shot=ruins`, `?shot=map` (see `shots.json`).
